@@ -13,8 +13,8 @@ What does help a lot:
 - **Sending us your device** with the "New device" template: its name, how it connects (2.4 GHz dongle, Bluetooth, cable)
   and the **report** the wizard saved for you (`%APPDATA%\YesCharge\captures\`). If it only tells its battery when asked,
   [this guide](docs/capturing-requests.md) shows how to capture the request.
-- **Reporting bugs** in an *issue* ("Bug" template): what happened, how to reproduce it, the version and your
-  `yescharge.log` (`%APPDATA%\YesCharge\yescharge.log`).
+- **Reporting bugs** on [Discord](https://discord.gg/xAa9xr9P8h), with the `#bug-reports` form: what happened, how to
+  reproduce it, the version and your `yescharge.log` (`%APPDATA%\YesCharge\yescharge.log`).
 - **Suggesting ideas** in an *issue*.
 - **Security problems**: not in an *issue*; see [SECURITY.md](SECURITY.md).
 
@@ -31,8 +31,8 @@ Lo que sí ayuda mucho:
 - **Enviarnos tu dispositivo** con la plantilla "Dispositivo nuevo": su nombre, cómo se conecta (dongle 2.4 GHz,
   Bluetooth, cable) y el **informe** que te guardó el asistente (`%APPDATA%\YesCharge\captures\`). Si solo dice su batería
   cuando se le pregunta, [esta guía](docs/capturing-requests.md) explica cómo capturar la petición.
-- **Avisar de errores** en un *issue* (plantilla "Error"): qué pasó, cómo repetirlo, la versión y tu `yescharge.log`
-  (`%APPDATA%\YesCharge\yescharge.log`).
+- **Avisar de errores** en [Discord](https://discord.gg/xAa9xr9P8h) (en inglés), con el formulario de `#bug-reports`:
+  qué pasó, cómo repetirlo, la versión y tu `yescharge.log` (`%APPDATA%\YesCharge\yescharge.log`).
 - **Proponer ideas** en un *issue*.
 - **Problemas de seguridad**: no en un *issue*; mira [SECURITY.md](SECURITY.md).
 

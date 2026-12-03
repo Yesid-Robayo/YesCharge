@@ -5,12 +5,13 @@
 **See the battery of your wireless mice, keyboards, headsets and controllers in the Windows tray, without touching
 your devices.**
 
-![Version](https://img.shields.io/badge/version-0.1.1-43e5a0)
+![Version](https://img.shields.io/badge/version-0.2.0-43e5a0)
 ![Status](https://img.shields.io/badge/status-beta-f0c86a)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-2f5fb3)
 ![Size](https://img.shields.io/badge/size-~5%20MB%2C%20no%20runtime-12a8c9)
 ![Languages](https://img.shields.io/badge/languages-english%20%7C%20español-7ddc8f)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20the%20project-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/yesidrobayo)
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/xAa9xr9P8h)
 
 **English** · [Español](README.es.md) · [Changelog](CHANGELOG.md)
 
@@ -20,7 +21,7 @@ your devices.**
 
 > [!WARNING]
 > **Free and open source, no warranty.** YesCharge is made by one person and offered as is: it may not work with your device. If
-> you have any problem, open an [issue](https://github.com/Yesid-Robayo/YesCharge/issues) and I'll try to help.
+> you have any problem, tell me on [Discord](https://discord.gg/xAa9xr9P8h) and I'll try to help.
 >
 > **Beta.** The app, the tray and the read-only engine are working, but very few devices have been tried yet (see
 > [Testing status](#-testing-status)). If yours can't be read, you can open an *issue* with the report the app saves for
@@ -52,6 +53,7 @@ YesCharge ask. That option is off, it's per device, and you have to accept a ris
 - [Technology](#-technology)
 - [Development](#-development)
 - [Credits](#-credits)
+- [Community](#-community)
 - [Support the project](#-support-the-project)
 - [License and contributions](#-license-and-contributions)
 
@@ -285,6 +287,18 @@ opens a screen with sample data.
 
 ---
 
+## 💬 Community
+
+YesCharge has a place on Discord: **[Yesid's Workshop](https://discord.gg/xAa9xr9P8h)**, the server for all my apps.
+
+- **Ask for help** in `#apps-help`.
+- **Report a bug** in `#bug-reports`: the **Report a bug** button (or `/bug`) opens a form where you pick YesCharge and
+  attach `yescharge.log`. In the app, **Settings → Data and diagnostics → Report on Discord** opens the server and the
+  folder with the log.
+- **Hear about new versions** as soon as they come out.
+
+---
+
 ## ☕ Support the project
 
 YesCharge is free and made by one person. If you like it and want to support it, you can buy me a coffee on
@@ -296,6 +310,7 @@ YesCharge is free and made by one person. If you like it and want to support it,
 
 - YesCharge is licensed under the **[MIT License](LICENSE)**. It is provided **as is, without any warranty**.
 - It's made by one person: there's no support commitment, and *issues* get an answer when there's time.
-- **Pull requests are not accepted** (they are closed automatically). Bugs, ideas and support requests for new devices
-  go in an *issue*; see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Pull requests are not accepted** (they are closed automatically). Bugs go to
+  [Discord](https://discord.gg/xAa9xr9P8h); ideas and support requests for new devices go in an *issue*. See
+  [CONTRIBUTING.md](CONTRIBUTING.md).
 - Security problems are reported privately: [SECURITY.md](SECURITY.md).

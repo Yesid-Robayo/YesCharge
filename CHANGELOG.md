@@ -8,6 +8,18 @@ and Spanish and their SHA256 on the [Releases](https://github.com/Yesid-Robayo/Y
 When a new version is published, it is added at the top with the same content as the *What's new* section of its
 release notes.
 
+## 0.2.0
+
+- **A Discord server.** YesCharge now has a place on **[Yesid's Workshop](https://discord.gg/xAa9xr9P8h)**, the Discord
+  server for all my apps, to ask for help, report bugs and hear about new versions. Bugs are now reported there, with
+  the `#bug-reports` form.
+- **Report a problem from the app.** **Settings → Data and diagnostics** has a **Report on Discord** banner, which opens
+  the server and the folder with `yescharge.log` already selected so you can attach it to the form. **About** has a
+  **Join the Discord** banner.
+- **Send us your device, also on Discord.** When the wizard can't read a device, its card offers **Discord** next to
+  **Open issue**. **View report** and **Discord** open the folder with the report already selected.
+- **It only opens links.** The app opens the invitation in your browser and sends nothing to Discord.
+
 ## 0.1.1
 
 A maintenance version: how the app works doesn't change.

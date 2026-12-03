@@ -21,7 +21,7 @@ use yescharge_core::status::Snapshot;
 use yescharge_core::trf;
 
 use super::theme::{self, *};
-use super::{Nav, widgets};
+use super::{Nav, discord, widgets};
 use crate::ipc;
 
 enum ProbeMsg {
@@ -1426,14 +1426,15 @@ fn review(
 }
 
 /// Tarjeta para enviarnos el dispositivo: con el informe se puede añadir su modelo a la lista.
+/// Ofrece Discord y GitHub; la app solo abre los enlaces, no envía nada por su cuenta.
 fn support_card(ui: &mut egui::Ui, cand: &Candidate, capture: Option<(&Capture, &mut Option<String>, &mut String)>) {
     widgets::card(ui, |ui| {
         ui.label(egui::RichText::new(tr("Envíanos tu dispositivo", "Send us your device")).font(theme::semibold(15.0)));
         widgets::muted(
             ui,
             tr(
-                "Abre un issue en GitHub y adjunta el informe: con él podemos intentar añadir tu modelo. No incluye datos personales.",
-                "Open a GitHub issue and attach the report: with it we can try to add your model. It has no personal data.",
+                "Pídelo en Discord (servidor en inglés) o en un issue de GitHub y adjunta el informe: con él podemos intentar añadir tu modelo. No incluye datos personales.",
+                "Ask on Discord or in a GitHub issue and attach the report: with it we can try to add your model. It has no personal data.",
             ),
         );
         let mut report = None;
@@ -1451,29 +1452,35 @@ fn support_card(ui: &mut egui::Ui, cand: &Candidate, capture: Option<(&Capture, 
             report = Some((cap, saved, official.trim().parse::<u8>().ok().filter(|p| *p <= 100)));
         }
         ui.horizontal(|ui| {
-            let w = (ui.available_width() - 10.0) / 2.0;
-            match report {
-                Some((cap, saved, official)) => {
-                    if widgets::secondary_button(ui, tr("Ver informe", "View report"), w).clicked() {
-                        // se guarda de nuevo por si el usuario escribió el porcentaje
-                        let mut full = cap.clone();
-                        full.official_percent = official;
-                        match yescharge_core::learn::save(&full) {
-                            Ok(path) => *saved = Some(path.display().to_string()),
-                            Err(e) => yescharge_core::log::error(&format!("no se pudo guardar el informe: {e}")),
-                        }
-                        ipc::open_external(&yescharge_core::paths::captures_dir().display().to_string());
-                    }
-                }
-                None => {
-                    ui.add_space(w + 10.0);
-                }
+            let count = if report.is_some() { 3.0 } else { 2.0 };
+            let w = (ui.available_width() - 10.0 * (count - 1.0)) / count;
+            // ver el informe y pedirlo por Discord muestran el informe guardado, para adjuntarlo
+            let mut show_report =
+                report.is_some() && widgets::secondary_button(ui, tr("Ver informe", "View report"), w).clicked();
+            if discord::banner(ui, "Discord", None, w).clicked() {
+                ipc::open_external(yescharge_core::DISCORD_URL);
+                show_report |= report.is_some();
             }
             if widgets::secondary_button(ui, tr("Abrir issue", "Open issue"), w).clicked() {
                 let title = trf!("Dispositivo nuevo: {} ({})", "New device: {} ({})", cand.title, cand.subtitle);
                 let url =
                     format!("{}/issues/new?template=device.yml&title={}", yescharge_core::REPO_URL, encode(&title));
                 ipc::open_external(&url);
+            }
+            if show_report && let Some((cap, saved, official)) = report.take() {
+                // se guarda de nuevo por si el usuario escribió el porcentaje
+                let mut full = cap.clone();
+                full.official_percent = official;
+                match yescharge_core::learn::save(&full) {
+                    Ok(path) => {
+                        ipc::reveal(&path);
+                        *saved = Some(path.display().to_string());
+                    }
+                    Err(e) => {
+                        yescharge_core::log::error(&format!("no se pudo guardar el informe: {e}"));
+                        ipc::open_external(&yescharge_core::paths::captures_dir().display().to_string());
+                    }
+                }
             }
         });
     });

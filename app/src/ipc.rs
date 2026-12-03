@@ -61,3 +61,32 @@ pub fn open_external(target: &str) {
         ShellExecuteW(std::ptr::null_mut(), op.as_ptr(), t.as_ptr(), null(), null(), SW_SHOWNORMAL);
     }
 }
+
+/// Abre en el Explorador la carpeta de `file` con el archivo ya seleccionado, para adjuntarlo
+/// fácil. Si el archivo aún no existe, abre solo la carpeta.
+pub fn reveal(file: &std::path::Path) {
+    use windows_sys::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize};
+    use windows_sys::Win32::UI::Shell::{ILCreateFromPathW, ILFree, SHOpenFolderAndSelectItems};
+    if file.is_file() {
+        let path = wide(&file.display().to_string());
+        let shown = unsafe {
+            // la función necesita COM en este hilo; si ya estaba iniciado, solo suma una referencia
+            let com = CoInitializeEx(null(), COINIT_APARTMENTTHREADED as u32);
+            let item = ILCreateFromPathW(path.as_ptr());
+            let shown = !item.is_null() && SHOpenFolderAndSelectItems(item, 0, null(), 0) >= 0;
+            if !item.is_null() {
+                ILFree(item);
+            }
+            if com >= 0 {
+                CoUninitialize();
+            }
+            shown
+        };
+        if shown {
+            return;
+        }
+    }
+    if let Some(folder) = file.parent() {
+        open_external(&folder.display().to_string());
+    }
+}

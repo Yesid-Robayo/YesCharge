@@ -6,7 +6,7 @@ use yescharge_core::i18n::{Language, tr};
 use yescharge_core::trf;
 
 use super::theme::{self, *};
-use super::{Nav, widgets};
+use super::{Nav, discord, widgets};
 use crate::ipc;
 
 pub struct Settings {
@@ -129,7 +129,24 @@ impl Settings {
                         ipc::open_external(&yescharge_core::paths::log_file().display().to_string());
                     }
                 });
-                widgets::muted(ui, tr("Si algo falla, adjunta yescharge.log en un issue de GitHub.", "If something fails, attach yescharge.log to a GitHub issue."));
+                widgets::muted(
+                    ui,
+                    tr(
+                        "Si algo falla, repórtalo en el formulario de #bug-reports (servidor en inglés) y adjunta yescharge.log.",
+                        "If something fails, report it with the #bug-reports form and attach yescharge.log.",
+                    ),
+                );
+                if discord::banner(
+                    ui,
+                    tr("Reportar en Discord", "Report on Discord"),
+                    Some(tr("Abre el servidor y la carpeta de tu log", "Opens the server and the folder with your log")),
+                    ui.available_width(),
+                )
+                .clicked()
+                {
+                    ipc::open_external(yescharge_core::DISCORD_URL);
+                    ipc::reveal(&yescharge_core::paths::log_file());
+                }
                 if self.portable {
                     widgets::muted(ui, tr("Portable: tus datos están junto al exe.", "Portable: your data is next to the exe."));
                 } else if widgets::secondary_button(
@@ -173,6 +190,17 @@ impl Settings {
                         ipc::open_external(yescharge_core::KOFI_URL);
                     }
                 });
+                ui.add_space(4.0);
+                if discord::banner(
+                    ui,
+                    tr("Únete al Discord", "Join the Discord"),
+                    Some(tr("Ayuda y aviso de cada versión · en inglés", "Help and a ping for every new version")),
+                    ui.available_width(),
+                )
+                .clicked()
+                {
+                    ipc::open_external(yescharge_core::DISCORD_URL);
+                }
             });
 
             ui.add_space(8.0);

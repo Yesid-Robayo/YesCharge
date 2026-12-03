@@ -7,6 +7,18 @@ exe, sus notas en inglés y en español y su SHA256 en [Releases](https://github
 
 Al publicar una versión nueva, se añade aquí arriba con lo mismo que su sección *Novedades* de las notas de la release.
 
+## 0.2.0
+
+- **Servidor de Discord.** YesCharge ya tiene un sitio en **[Yesid's Workshop](https://discord.gg/xAa9xr9P8h)**, el
+  servidor de Discord de todas mis apps, para pedir ayuda, reportar fallos y enterarte de las versiones nuevas. El
+  servidor está en inglés. Los fallos ahora se reportan allí, con el formulario de `#bug-reports`.
+- **Reporta un problema desde la app.** **Ajustes → Datos y diagnóstico** tiene un cartel **Reportar en Discord**, que
+  abre el servidor y la carpeta con `yescharge.log` ya seleccionado para adjuntarlo en el formulario. **Acerca de**
+  tiene un cartel **Únete al Discord**.
+- **Envíanos tu dispositivo, también por Discord.** Cuando el asistente no puede leer un dispositivo, su tarjeta ofrece
+  **Discord** junto a **Abrir issue**. **Ver informe** y **Discord** abren la carpeta con el informe ya seleccionado.
+- **Solo abre enlaces.** La app abre la invitación en tu navegador y no envía nada a Discord.
+
 ## 0.1.1
 
 Versión de mantenimiento: no cambia cómo funciona la app.

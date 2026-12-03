@@ -12,6 +12,12 @@ La ventana usa ademas Segoe UI, que se lee de C:\Windows\Fonts y no se incluye n
 redistribuye. / The window also uses Segoe UI, read from C:\Windows\Fonts; it is not included
 or redistributed.
 
+Logo de Discord / Discord logo: Discord-Symbol-White.png, del kit de marca de Discord
+(https://discord.com/branding), va dentro del programa sin modificar. / It ships inside the
+program, unmodified, from Discord's brand kit.
+The Discord logo is a trademark of Discord Inc., used only to link to the project's Discord
+server, following Discord's brand guidelines.
+
 accesskit 0.25.2                   MIT OR Apache-2.0
                                    https://github.com/AccessKit/accesskit
 adler2 2.0.1                       0BSD OR MIT OR Apache-2.0
