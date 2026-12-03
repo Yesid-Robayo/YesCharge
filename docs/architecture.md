@@ -98,7 +98,8 @@ that they were turned off. The others follow the interval in the settings.
 | `status.json` | Last status published by the service. |
 | `history.json`, `model.json` | 7-day history and learned battery life. |
 | `state.json` | When each device reached 100 % and the last thing known, so they survive a restart. |
-| `yescharge.log` | Log with time, process and level; rotated past 512 KB. No personal data. |
+| `yescharge.log` | Log with time, process and level; rotated past 512 KB. Each line is cleaned of personal data before it's written. |
+| `yescharge-report.log` | Clean copy of the current and previous log, prepared by **Report on Discord**. |
 | `captures\` | The last 10 listening reports. They only leave the PC if the user attaches one to an *issue*. |
 
 A `YesChargeData` folder next to the exe makes it portable: everything is kept there. `YESCHARGE_DATA_DIR` changes the
@@ -223,7 +224,8 @@ o que los apagaron. Los demás siguen el intervalo de los ajustes.
 | `status.json` | Último estado publicado por el servicio. |
 | `history.json`, `model.json` | Historial de 7 días y autonomía aprendida. |
 | `state.json` | Cuándo llegó cada dispositivo al 100 % y su último dato conocido, para que sobrevivan a un reinicio. |
-| `yescharge.log` | Log con hora, proceso y nivel; se rota al pasar de 512 KB. Sin datos personales. |
+| `yescharge.log` | Log con hora, proceso y nivel; se rota al pasar de 512 KB. Cada línea se limpia de datos personales antes de escribirse. |
+| `yescharge-report.log` | Copia limpia del log actual y el anterior, que prepara **Reportar en Discord**. |
 | `captures\` | Los 10 últimos informes de escucha. Solo salen del PC si el usuario adjunta uno a un *issue*. |
 
 Una carpeta `YesChargeData` junto al exe lo hace portable: todo se guarda ahí. `YESCHARGE_DATA_DIR` cambia la carpeta para

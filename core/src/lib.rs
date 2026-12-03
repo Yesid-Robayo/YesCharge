@@ -18,6 +18,7 @@ pub mod monitor;
 pub mod paths;
 pub mod probe;
 pub mod reading;
+pub mod redact;
 pub mod sniff;
 pub mod sources;
 pub mod status;

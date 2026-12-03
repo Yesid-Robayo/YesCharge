@@ -206,8 +206,8 @@ icono → **Salir**.
 Cada dispositivo tiene además su propio umbral de batería baja y su margen de carga (en sus **Detalles**).
 
 **Archivos:** todo se guarda en `%APPDATA%\YesCharge`: `config.json` (ajustes y dispositivos), `status.json` (último
-estado), `history.json` y `model.json` (historial y autonomía aprendida), `yescharge.log` (el log que se adjunta al
-avisar de un error) y `captures\` (informes de escucha).
+estado), `history.json` y `model.json` (historial y autonomía aprendida), `yescharge.log` (el log) y
+`yescharge-report.log` (su copia limpia, la que se adjunta al avisar de un error) y `captures\` (informes de escucha).
 
 ## ❓ Preguntas frecuentes
 
@@ -297,8 +297,8 @@ apps. **El servidor está en inglés.**
 
 - **Pide ayuda** en `#apps-help`.
 - **Reporta un fallo** en `#bug-reports`: el botón **Report a bug** (o `/bug`) abre un formulario donde eliges YesCharge
-  y adjuntas `yescharge.log`. En la app, **Ajustes → Datos y diagnóstico → Reportar en Discord** abre el servidor y la
-  carpeta del log.
+  y adjuntas `yescharge-report.log`. En la app, **Ajustes → Datos y diagnóstico → Reportar en Discord** abre el
+  servidor y prepara ese archivo, una copia de tu log sin datos personales, ya seleccionado en su carpeta.
 - **Entérate de las versiones nuevas** en cuanto salen.
 
 ---

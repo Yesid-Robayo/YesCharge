@@ -204,8 +204,8 @@ icon → **Quit**.
 Each device also has its own low battery threshold and top-off margin (in its **Details**).
 
 **Files:** everything is kept in `%APPDATA%\YesCharge`: `config.json` (settings and devices), `status.json` (last
-status), `history.json` and `model.json` (history and learned battery life), `yescharge.log` (the log to attach to a
-bug report) and `captures\` (listening reports).
+status), `history.json` and `model.json` (history and learned battery life), `yescharge.log` (the log) and
+`yescharge-report.log` (its clean copy, the one to attach to a bug report) and `captures\` (listening reports).
 
 ## ❓ FAQ
 
@@ -293,8 +293,8 @@ YesCharge has a place on Discord: **[Yesid's Workshop](https://discord.gg/xAa9xr
 
 - **Ask for help** in `#apps-help`.
 - **Report a bug** in `#bug-reports`: the **Report a bug** button (or `/bug`) opens a form where you pick YesCharge and
-  attach `yescharge.log`. In the app, **Settings → Data and diagnostics → Report on Discord** opens the server and the
-  folder with the log.
+  attach `yescharge-report.log`. In the app, **Settings → Data and diagnostics → Report on Discord** opens the server
+  and prepares that file, a copy of your log with no personal data, already selected in its folder.
 - **Hear about new versions** as soon as they come out.
 
 ---

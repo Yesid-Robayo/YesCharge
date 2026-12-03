@@ -512,10 +512,16 @@ const MAX_REPORTS: usize = 10;
 
 /// Guarda el informe en `%APPDATA%\YesCharge\captures` y devuelve la ruta. Se queda en el PC: solo
 /// sale de aquí si el usuario lo adjunta a un issue.
+///
+/// El nombre del producto y del fabricante pasan por la misma limpieza que el log: los da el firmware,
+/// pero un dispositivo renombrado podría llevar el nombre del usuario. Los bytes se dejan tal cual.
 pub fn save(cap: &Capture) -> std::io::Result<std::path::PathBuf> {
     let name = format!("captura-{}-{}-{}.json", cap.vid, cap.pid, crate::now_secs() as u64);
     let path = crate::paths::captures_dir().join(name);
-    let json = serde_json::to_vec_pretty(cap).map_err(std::io::Error::other)?;
+    let mut cap = cap.clone();
+    cap.product = crate::redact::clean(&cap.product).into_owned();
+    cap.manufacturer = crate::redact::clean(&cap.manufacturer).into_owned();
+    let json = serde_json::to_vec_pretty(&cap).map_err(std::io::Error::other)?;
     std::fs::write(&path, json)?;
     prune_reports();
     Ok(path)

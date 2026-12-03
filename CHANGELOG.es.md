@@ -13,8 +13,9 @@ Al publicar una versión nueva, se añade aquí arriba con lo mismo que su secci
   servidor de Discord de todas mis apps, para pedir ayuda, reportar fallos y enterarte de las versiones nuevas. El
   servidor está en inglés. Los fallos ahora se reportan allí, con el formulario de `#bug-reports`.
 - **Reporta un problema desde la app.** **Ajustes → Datos y diagnóstico** tiene un cartel **Reportar en Discord**, que
-  abre el servidor y la carpeta con `yescharge.log` ya seleccionado para adjuntarlo en el formulario. **Acerca de**
-  tiene un cartel **Únete al Discord**.
+  abre el servidor y prepara `yescharge-report.log`, una copia limpia del log, ya seleccionada en su carpeta para
+  adjuntarla en el formulario. **Acerca de** tiene un cartel **Únete al Discord**.
+- **Registro depurado:** más limpio y fácil de compartir en un reporte.
 - **Envíanos tu dispositivo, también por Discord.** Cuando el asistente no puede leer un dispositivo, su tarjeta ofrece
   **Discord** junto a **Abrir issue**. **Ver informe** y **Discord** abren la carpeta con el informe ya seleccionado.
 - **Solo abre enlaces.** La app abre la invitación en tu navegador y no envía nada a Discord.

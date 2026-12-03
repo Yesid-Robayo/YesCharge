@@ -46,7 +46,11 @@ Only the latest version published in *Releases* receives fixes.
   time and simultaneous connections.
 - **What it reads from disk is checked**: `config.json` is validated and every value is brought into a sensible range;
   a broken file falls back to the defaults.
-- **The log has no personal data**: no PC or Windows user name, no paths with your user name.
+- **The log has no personal data**: each line is cleaned before it's written. User folders, your Windows user
+  name and PC name (even on their own), IP addresses other than 127.0.0.1, emails, MAC addresses and serial numbers
+  become marks such as `<user>` or `<ip>`. **Report on Discord** prepares `yescharge-report.log`, a copy cleaned again
+  line by line, so lines written by an earlier version are covered too. The product and maker names in listening reports go through the same
+  cleaning.
 - **Listening reports** stay on your PC (the last 10, in `%APPDATA%\YesCharge\captures`) and only leave it if you attach
   one to an *issue*. They contain the device's name, its VID:PID and the bytes it sent on its manufacturer interfaces.
   Look at them before sharing them.
@@ -104,7 +108,11 @@ Solo la última versión publicada en *Releases* recibe arreglos.
   rebinding*) y limita el tamaño, el tiempo y las conexiones simultáneas.
 - **Lo que lee del disco se comprueba**: `config.json` se valida y cada valor se lleva a un rango sensato; un archivo
   roto vuelve a los valores por defecto.
-- **El log no tiene datos personales**: ni el nombre del PC ni el de Windows, ni rutas con tu usuario.
+- **El log no tiene datos personales**: cada línea se limpia antes de escribirse. Las carpetas de usuario, tu nombre
+  de usuario de Windows y el del PC (aunque salgan sueltos), las IP salvo 127.0.0.1, los correos, las MAC y los
+  números de serie se cambian por marcas como `<user>` o `<ip>`. **Reportar en Discord** prepara
+  `yescharge-report.log`, una copia limpiada otra vez línea a línea, así que también cubre lo que escribió una versión
+  anterior. El nombre del producto y del fabricante de los informes de escucha pasan por la misma limpieza.
 - **Los informes de escucha** se quedan en tu PC (los 10 últimos, en `%APPDATA%\YesCharge\captures`) y solo salen de
   él si adjuntas uno a un *issue*. Contienen el nombre del dispositivo, su VID:PID y los bytes que envió por sus
   interfaces del fabricante. Revísalos antes de compartirlos.

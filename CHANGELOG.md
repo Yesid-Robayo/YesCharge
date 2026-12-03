@@ -14,8 +14,9 @@ release notes.
   server for all my apps, to ask for help, report bugs and hear about new versions. Bugs are now reported there, with
   the `#bug-reports` form.
 - **Report a problem from the app.** **Settings → Data and diagnostics** has a **Report on Discord** banner, which opens
-  the server and the folder with `yescharge.log` already selected so you can attach it to the form. **About** has a
-  **Join the Discord** banner.
+  the server and prepares `yescharge-report.log`, a clean copy of the log, already selected in its folder so you can
+  attach it to the form. **About** has a **Join the Discord** banner.
+- **Cleaned-up log:** cleaner and easier to share in a report.
 - **Send us your device, also on Discord.** When the wizard can't read a device, its card offers **Discord** next to
   **Open issue**. **View report** and **Discord** open the folder with the report already selected.
 - **It only opens links.** The app opens the invitation in your browser and sends nothing to Discord.

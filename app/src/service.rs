@@ -226,6 +226,16 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
     }
 }
 
+/// De dónde sale la batería de cada dispositivo, para diagnosticar: tipo de fuente y modelo del catálogo
+/// o VID:PID. No lleva el nombre que les dio el usuario ni los ID de Bluetooth.
+fn device_sources(cfg: &Config) -> String {
+    if cfg.devices.is_empty() {
+        return String::new();
+    }
+    let labels: Vec<String> = cfg.devices.iter().map(|d| d.source.label()).collect();
+    format!(": {}", labels.join(", "))
+}
+
 fn worker(hwnd: isize, rx: Receiver<Cmd>, notify: Sender<Cmd>, shared: Arc<Mutex<Shared>>, api: Arc<Mutex<Snapshot>>) {
     let mut cfg = Config::load();
     yescharge_core::i18n::set(cfg.language);
@@ -234,7 +244,7 @@ fn worker(hwnd: isize, rx: Receiver<Cmd>, notify: Sender<Cmd>, shared: Arc<Mutex
         let _ = notify.send(Cmd::Changed);
     });
     let mut force = true;
-    log::info(&format!("{} dispositivos configurados", cfg.devices.len()));
+    log::info(&format!("{} dispositivos configurados{}", cfg.devices.len(), device_sources(&cfg)));
     loop {
         let idle = yescharge_core::idle::idle_seconds();
         let poll = Duration::from_secs(cfg.poll_seconds as u64);
@@ -288,7 +298,11 @@ fn worker(hwnd: isize, rx: Receiver<Cmd>, notify: Sender<Cmd>, shared: Arc<Mutex
                 cfg = loaded;
                 yescharge_core::i18n::set(cfg.language);
                 monitor.forget_removed(&cfg);
-                log::info(&format!("configuración recargada: {} dispositivos", cfg.devices.len()));
+                log::info(&format!(
+                    "configuración recargada: {} dispositivos{}",
+                    cfg.devices.len(),
+                    device_sources(&cfg)
+                ));
             }
         }
     }
